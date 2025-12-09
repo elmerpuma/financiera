@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Financiera E2E",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "financiera-e2e-collection"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/auth/register",
+          "host": ["{{gateway}}"],
+          "path": ["auth","register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"demo\",\n  \"password\": \"secret\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.collectionVariables.set('token', pm.response.json().token);"
+          ]
+        }
+      }],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/auth/login",
+          "host": ["{{gateway}}"],
+          "path": ["auth","login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"demo\",\n  \"password\": \"secret\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Account - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "url": {
+          "raw": "{{gateway}}/acc/api/v1/cuentas",
+          "host": ["{{gateway}}"],
+          "path": ["acc","api","v1","cuentas"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Juan Perez\",\n  \"saldo\": 150,\n  \"tipoCuenta\": \"ESTANDAR\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Transaction - Depositar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "url": {
+          "raw": "{{gateway}}/tx/api/v1/cuentas/{{cuentaId}}/depositar",
+          "host": ["{{gateway}}"],
+          "path": ["tx","api","v1","cuentas","{{cuentaId}}","depositar"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monto\": 50\n}"
+        }
+      }
+    },
+    {
+      "name": "Transaction - Detalle cuenta",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "url": {
+          "raw": "{{gateway}}/tx/api/v1/cuentas/{{cuentaId}}",
+          "host": ["{{gateway}}"],
+          "path": ["tx","api","v1","cuentas","{{cuentaId}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {"key": "gateway", "value": "http://localhost:8085"},
+    {"key": "token", "value": ""},
+    {"key": "cuentaId", "value": "1"}
+  ]
+}

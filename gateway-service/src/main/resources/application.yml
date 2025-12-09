@@ -1,0 +1,63 @@
+server:
+  port: 8085
+
+jwt:
+  secret: ${JWT_SECRET:SuperSecretKeyForHS256ThatIsLongEnough123456}
+
+spring:
+  cloud:
+    gateway:
+      # default-filters removed to avoid header mutation on ReadOnlyHttpHeaders
+      server:
+        webflux:
+          forwarded:
+            enabled: false
+          x-forwarded:
+            enabled: false
+            for-enabled: false
+            host-enabled: false
+            port-enabled: false
+            proto-enabled: false
+            prefix-enabled: false
+      forwarded:
+        enabled: false
+      x-forwarded:
+        enabled: false
+      routes:
+        - id: auth
+          uri: http://localhost:8080
+          predicates:
+            - Path=/auth/**
+        - id: account
+          uri: http://localhost:8081
+          predicates:
+            - Path=/acc/**
+          filters:
+            - StripPrefix=1
+        - id: transaction
+          uri: http://localhost:8082
+          predicates:
+            - Path=/tx/**
+          filters:
+            - StripPrefix=1
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - http://localhost:4200
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - '*'
+              - Authorization
+              - Content-Type
+              - X-User-Id
+            exposedHeaders:
+              - Authorization
+            allowCredentials: true
+            maxAge: 3600

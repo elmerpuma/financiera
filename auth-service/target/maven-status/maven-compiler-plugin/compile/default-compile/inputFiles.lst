@@ -1,0 +1,9 @@
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\AuthServiceApplication.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\domain\UserAccount.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\dto\LoginRequest.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\dto\RegisterRequest.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\dto\TokenResponse.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\repo\UserRepository.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\service\TokenService.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\service\UserService.java
+C:\WORKSPACENUBE\financiera\auth-service\src\main\java\com\financiera\auth\web\AuthController.java

@@ -1,0 +1,9 @@
+com\financiera\auth\web\AuthController.class
+com\financiera\auth\AuthServiceApplication.class
+com\financiera\auth\dto\RegisterRequest.class
+com\financiera\auth\service\UserService.class
+com\financiera\auth\repo\UserRepository.class
+com\financiera\auth\dto\TokenResponse.class
+com\financiera\auth\dto\LoginRequest.class
+com\financiera\auth\service\TokenService.class
+com\financiera\auth\domain\UserAccount.class
