@@ -25,17 +25,17 @@ spring:
         enabled: false
       routes:
         - id: auth
-          uri: http://localhost:8080
+          uri: ${AUTH_URL:http://localhost:8080}
           predicates:
             - Path=/auth/**
         - id: account
-          uri: http://localhost:8081
+          uri: ${ACCOUNT_URL:http://localhost:8081}
           predicates:
             - Path=/acc/**
           filters:
             - StripPrefix=1
         - id: transaction
-          uri: http://localhost:8082
+          uri: ${TX_URL:http://localhost:8082}
           predicates:
             - Path=/tx/**
           filters:
@@ -46,6 +46,7 @@ spring:
           '[/**]':
             allowedOrigins:
               - http://localhost:4200
+              - http://localhost
             allowedMethods:
               - GET
               - POST
